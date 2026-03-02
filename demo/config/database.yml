@@ -1,0 +1,27 @@
+# Database configuration for dbt warehouse connections
+# Credentials should be provided via environment variables
+
+development:
+  adapter: postgres
+  host: "{{ env_var('DBT_DEV_HOST') }}"
+  port: 5432
+  database: analytics_dev
+  username: "{{ env_var('DBT_DEV_USER') }}"
+  password: "{{ env_var('DBT_DEV_PASSWORD') }}"
+
+staging:
+  adapter: snowflake
+  account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+  database: ANALYTICS_STAGING
+  warehouse: TRANSFORM_WH
+  username: "{{ env_var('SNOWFLAKE_USER') }}"
+  password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+
+production:
+  adapter: snowflake
+  account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+  database: ANALYTICS_PROD
+  warehouse: TRANSFORM_WH
+  username: "{{ env_var('SNOWFLAKE_PROD_USER') }}"
+  password: "{{ env_var('SNOWFLAKE_PROD_PASSWORD') }}"
+  role: TRANSFORMER
